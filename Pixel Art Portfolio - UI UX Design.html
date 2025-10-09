@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENTER</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            background: #d4d4d4;
+            color: #000;
+            font-family: 'Courier New', monospace;
+            overflow-x: hidden;
+        }
+
+        .scroll-container {
+            height: 100vh;
+            overflow-y: scroll;
+            position: relative;
+            background: #d4d4d4;
+        }
+
+        .scene {
+            min-height: 100vh;
+            padding: 40px;
+            position: relative;
+            border-bottom: 1px solid #000;
+            background: #fff;
+        }
+
+        .scene:nth-child(even) {
+            background: #000;
+            color: #fff;
+        }
+
+        .scene:nth-child(3) {
+            background: #d4d4d4;
+        }
+
+        .scene-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 70%;
+            opacity: 0.25;
+            image-rendering: pixelated;
+            filter: grayscale(50%);
+        }
+
+        .text-overlay {
+            position: relative;
+            z-index: 10;
+            padding: 30px;
+            background: transparent;
+            border: 2px solid;
+            margin: 60px auto;
+            max-width: 600px;
+            font-size: 16px;
+            line-height: 2;
+            letter-spacing: 2px;
+        }
+
+        .art-piece {
+            position: absolute;
+            opacity: 0;
+            border: 1px solid #000;
+            transition: opacity 0.1s;
+            image-rendering: pixelated;
+            background: #fff;
+            padding: 5px;
+        }
+
+        .art-piece.visible {
+            opacity: 1;
+        }
+
+        .title-scene {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            background: #fff !important;
+            padding-left: 80px;
+        }
+
+        .main-title {
+            font-size: 72px;
+            font-family: 'Courier New', monospace;
+            color: #000;
+            letter-spacing: 20px;
+            font-weight: normal;
+        }
+
+        .scroll-hint {
+            margin-top: 40px;
+            font-size: 14px;
+            color: #000;
+            letter-spacing: 3px;
+        }
+
+        table {
+            border: 1px solid;
+            background: transparent;
+            margin: 40px auto;
+            border-collapse: collapse;
+        }
+
+        td {
+            border: 1px solid;
+            padding: 20px;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid;
+            margin: 40px 0;
+        }
+
+        .status-line {
+            margin: 20px 0;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-container" id="scrollContainer">
+        
+        <!-- Opening Scene -->
+        <div class="scene title-scene">
+            <div class="main-title">VOID</div>
+            <div class="scroll-hint">SCROLL TO ENTER</div>
+        </div>
+
+        <!-- Scene 1 -->
+        <div class="scene">
+            <img src="path-to-your-first-gif.gif" alt="" class="scene-bg">
+            <table>
+                <tr>
+                    <td>
+                        THE PATH REVEALS ITSELF<br>
+                        THROUGH SHADOWS AND STATIC<br>
+                        THE IMAGES APPEAR<br>
+                        DISTORTED BUT REAL
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Scene 2 -->
+        <div class="scene">
+            <img src="path-to-your-second-gif.gif" alt="" class="scene-bg">
+            <div class="text-overlay">
+                EVERY PIXEL CARRIES WEIGHT<br>
+                EVERY GLITCH IS INTENTIONAL<br>
+                NOTHING HERE IS ACCIDENTAL
+            </div>
+            <hr>
+            <div class="status-line">STATUS: TRANSMISSION ACTIVE</div>
+        </div>
+
+        <!-- Scene 3 -->
+        <div class="scene">
+            <div class="text-overlay">
+                CREATED FROM FRAGMENTS<br>
+                OF DREAMS AND STATIC<br>
+                AND NOISE<br>
+                AND REALITY
+            </div>
+        </div>
+
+        <!-- Scene 4 -->
+        <div class="scene">
+            <table>
+                <tr>
+                    <td>LOCATION</td>
+                    <td>UNKNOWN</td>
+                </tr>
+                <tr>
+                    <td>STATUS</td>
+                    <td>UNSTABLE</td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        WHERE REALITY DISTORTS<br>
+                        ART EMERGES FROM THE VOID
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Final Scene -->
+        <div class="scene title-scene">
+            <div class="main-title" style="font-size: 52px; letter-spacing: 10px;">END</div>
+            <div class="status-line" style="margin-top: 40px;">
+                TRANSMISSION COMPLETE<br><br>
+                [YOUR NAME]<br>
+                [YOUR EMAIL]<br>
+                [YOUR SOCIALS]
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const artPieces = [
+            'art1.jpg',
+            'art2.jpg', 
+            'art3.jpg',
+            'art4.jpg',
+            'art5.jpg',
+            'art6.jpg'
+        ];
+
+        function createChaoticArt() {
+            const scenes = document.querySelectorAll('.scene');
+            
+            scenes.forEach((scene, index) => {
+                if (index === 0 || index === scenes.length - 1) return;
+                
+                const numPieces = Math.floor(Math.random() * 3) + 2;
+                
+                for (let i = 0; i < numPieces; i++) {
+                    const img = document.createElement('img');
+                    img.classList.add('art-piece');
+                    img.src = artPieces[Math.floor(Math.random() * artPieces.length)];
+                    
+                    img.style.left = Math.random() * 80 + '%';
+                    img.style.top = Math.random() * 80 + '%';
+                    
+                    const size = Math.random() * 200 + 150;
+                    img.style.width = size + 'px';
+                    
+                    const rotations = [0, 90, 180, 270, -15, 15];
+                    img.style.transform = `rotate(${rotations[Math.floor(Math.random() * rotations.length)]}deg)`;
+                    
+                    scene.appendChild(img);
+                }
+            });
+        }
+
+        const scrollContainer = document.getElementById('scrollContainer');
+        scrollContainer.addEventListener('scroll', () => {
+            const artPieces = document.querySelectorAll('.art-piece');
+            const scrollPosition = scrollContainer.scrollTop;
+            const windowHeight = window.innerHeight;
+            
+            artPieces.forEach(art => {
+                const artPosition = art.parentElement.offsetTop;
+                
+                if (scrollPosition + windowHeight > artPosition + 100) {
+                    art.classList.add('visible');
+                }
+            });
+        });
+
+        createChaoticArt();
+        scrollContainer.dispatchEvent(new Event('scroll'));
+    </script>
+</body>
+</html>
